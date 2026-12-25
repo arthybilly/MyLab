@@ -1,0 +1,11 @@
+.godot/
+builds/**/Godot/
+builds/**/NVIDIA/
+builds/**/*.log
+builds/installer/dist/
+builds/installer/tools/
+builds/V*/
+*.exe
+*.pck
+*.zip
+
