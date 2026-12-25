@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLab · FPS 瞄准训练器</title>
+<meta name="description" content="Windows 版 MyLab 下载、训练项目、创意工坊、截图与版本记录。">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><a class="logo" href="#top"><img src="assets/mark.svg" alt="">MyLab</a>
+<nav><a href="#tour">功能实览</a><a href="#download">下载中心</a><a href="#changes">更新日志</a></nav>
+<a class="guide" href="guide.html" target="_blank" rel="noopener">使用指南 <svg><use href="#go"/></svg></a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap intro">
+<div class="lead"><div class="eyebrow"><i></i> FPS AIM TRAINER</div>
+<h1>MyLab</h1><h2>FPS 瞄准训练器</h2>
+<p>从跟枪、定位到目标切换，选择 15 项内置训练，<br class="desk">或在三维工坊里搭建自己的训练场。</p>
+<div class="actions"><a class="primary" data-file="0" href="#download"><svg><use href="#down"/></svg>下载 Windows 版</a><a class="more" href="#download">其他版本 <span>↓</span></a></div>
+<small id="meta">V1.0　 /　 Windows x64　 /　 免费使用</small></div>
+<div class="range" aria-hidden="true"><canvas id="field" width="1440" height="1100"></canvas></div>
+</div></section>
+<section id="tour" class="wrap block"><div class="heading"><h2>功能实览</h2><span>01 / 07</span></div>
+<div class="gallery"><div id="tabs" aria-label="选择实机截图"></div>
+<div class="screen"><button id="enlarge" aria-label="放大当前截图"><img src="assets/home.png" id="shot" alt="MyLab 主页"><svg><use href="#zoom"/></svg></button>
+<div class="caption"><p id="explain"></p><div class="arrows"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button></div></div></div></div>
+</section>
+<section id="download" class="wrap block"><div class="heading"><h2>下载中心</h2><span>V1.0 &nbsp; / &nbsp; WINDOWS x64</span></div>
+<div id="files"></div>
+<div class="verify"><div>Windows 程序未做数字签名。下载后可使用 SHA-256 核对文件。<br><a data-file="3" href="#">下载 SHA256SUMS.txt</a></div>
+<details><summary>如何校验文件？</summary><p>在下载目录打开 PowerShell，运行以下命令。免安装版或源码包请替换文件名。将返回的哈希值与清单中对应一行逐字比较。</p><code>Get-FileHash .\MyLab_Setup_V1.0.exe -Algorithm SHA256</code></details></div>
+</section>
+<section id="changes" class="wrap block"><div class="heading"><h2>更新日志</h2><span>RELEASE NOTES</span></div>
+<div class="changes"><h3>V1.0 <small>Windows x64</small></h3><div>
+<p><b>训练与设置</b>　15 项内置训练，四档难度。新增三角洲行动 PC 腰射换算，训练水平视野可调至 80°–110°，默认 103°。</p>
+<p><b>创意工坊</b>　拖放几何体、训练目标和出生点，预览运动轨迹，按 F5 试练。</p>
+<p><b>成绩与回放</b>　改进跟枪计时，按 5 秒分段查看表现。回放仅在本次结算期间可看，离开结算页后自动清除。</p>
+<p><b>软件更新</b>　可在设置中关闭启动检查，或手动检查 GitHub 正式版。下载和安装由你决定。</p>
+</div></div></section></main>
+<footer><div class="wrap"><a class="logo" href="#top"><img src="assets/mark.svg" alt="">MyLab</a><span>开发者　瞄准的男人</span><span>献给每一位热爱 FPS 的玩家。</span><a href="#top">返回顶部 ↑</a></div></footer>
+<dialog id="viewer"><div><strong></strong><button aria-label="关闭大图">×</button></div><img alt=""></dialog>
+<script src="files.js"></script><script src="site.js"></script>
+</body></html>

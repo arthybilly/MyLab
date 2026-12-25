@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/target.gd" id="1_motion"]
+
+[sub_resource type="StandardMaterial3D" id="SkyBlue"]
+albedo_color = Color(0.03, 0.69, 1, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="Ball"]
+material = SubResource("SkyBlue")
+radius = 0.25
+height = 0.5
+
+[node name="Target" type="Node3D"]
+script = ExtResource("1_motion")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+mesh = SubResource("Ball")

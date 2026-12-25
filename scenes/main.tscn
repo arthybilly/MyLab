@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://materials/room.gdshader" id="1_room"]
+[ext_resource type="Script" path="res://scripts/mouse_look.gd" id="2_look"]
+[ext_resource type="PackedScene" path="res://ui/crosshair.tscn" id="3_dot"]
+[ext_resource type="PackedScene" path="res://scenes/target.tscn" id="4_target"]
+
+[ext_resource type="Script" path="res://ui/menu.gd" id="5_menu"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.75, 0.78, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.85
+
+[sub_resource type="ShaderMaterial" id="Material_room"]
+shader = ExtResource("1_room")
+shader_parameter/half_span = 30.0
+shader_parameter/ceiling = 40.0
+
+[sub_resource type="BoxMesh" id="Box_room"]
+material = SubResource("Material_room")
+
+[node name="Main" type="Node3D"]
+
+[node name="Lighting" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_room")
+
+[node name="SoftLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-58, 18, 0)
+light_energy = 0.38
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 1.7, 7)
+keep_aspect = 0
+fov = 90.0
+current = true
+script = ExtResource("2_look")
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+position = Vector3(0,-0.1,0)
+scale = Vector3(60,0.2,60)
+mesh = SubResource("Box_room")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Room"]
+position = Vector3(0,40.1,0)
+scale = Vector3(60,0.2,60)
+mesh = SubResource("Box_room")
+
+[node name="Front" type="MeshInstance3D" parent="Room"]
+position = Vector3(0,20,-30.1)
+scale = Vector3(60,40,0.2)
+mesh = SubResource("Box_room")
+
+[node name="Back" type="MeshInstance3D" parent="Room"]
+position = Vector3(0,20,30.1)
+scale = Vector3(60,40,0.2)
+mesh = SubResource("Box_room")
+
+[node name="Left" type="MeshInstance3D" parent="Room"]
+position = Vector3(-30.1,20,0)
+scale = Vector3(0.2,40,60)
+mesh = SubResource("Box_room")
+
+[node name="Right" type="MeshInstance3D" parent="Room"]
+position = Vector3(30.1,20,0)
+scale = Vector3(0.2,40,60)
+mesh = SubResource("Box_room")
+
+[node name="Target" parent="." instance=ExtResource("4_target")]
+position = Vector3(0, 1.7, -3)
+
+[node name="Crosshair" parent="." instance=ExtResource("3_dot")]
+
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 5
+process_mode = 3
+script = ExtResource("5_menu")

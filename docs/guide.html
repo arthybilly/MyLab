@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyLab · 使用指南</title><link rel="stylesheet" href="site.css"><style>body{max-width:910px;margin:auto;padding:32px 5% 80px;box-sizing:content-box;color:#c0d4e7;overflow-wrap:anywhere}h1{font-size:52px;margin:8px auto 20px}h2{margin:45px 0 20px;border-bottom:1px solid #2a4156;padding-bottom:10px;font-size:26px}h1,h2,strong{color:white}p,li{margin:12px 0}p[align] img{width:80px;margin:auto}a{color:var(--cyan)}img{border-radius:6px}table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow:auto}td,th{border:1px solid #263e57;padding:8px;text-align:left}th{background:#152842;white-space:nowrap}td img{min-width:110px}pre,blockquote{padding:15px;background:#102038;margin:20px 0;white-space:pre-wrap}blockquote p{margin:0}code{white-space:pre-wrap}ol{padding-left:22px}</style><body><a href="index.html">← 返回 MyLab</a><p align="center"><img src="assets/mark.svg" width="86" alt="MyLab 标志"></p>
+<h1 align="center">MyLab</h1>
+<p align="center">FPS 瞄准训练器　·　Windows x64　·　V1.0<br>开发者　瞄准的男人</p>
+
+<p>MyLab 是一款免费的单机 FPS 瞄准训练器。可以直接练习跟枪、定位和目标切换，也可以在三维工坊里摆放掩体、修改目标运动轨迹，搭建自己的训练场。</p>
+<p><strong><a href="index.html#download">下载 Windows 安装版</a></strong>　·　<a href="index.html#download">免安装版</a>　·　<a href="index.html#download">项目源码</a>　·　<a href="index.html#download">校验清单</a></p>
+<blockquote>
+<p><a href="index.html#download">下载 MyLab V1.0</a></p>
+</blockquote>
+<p><img src="assets/home.png" alt="MyLab 主页"></p>
+<h2>安装与第一局</h2>
+<ol>
+<li><strong>安装版</strong>　运行 <code>MyLab_Setup_V1.0.exe</code>，选择目录并按中文向导安装。<strong>免安装版</strong>　把 <code>MyLab.exe</code> 放到固定目录后直接运行。两者任选其一，无需安装 Godot。</li>
+<li>打开「游戏设置 → 鼠标设置」，选择灵敏度模式，填写游戏腰射灵敏度和鼠标 DPI。DPI 用于估算转身距离。三角洲行动还可填写游戏内 FOV 和屏幕距离系数，结果为 PC 腰射估算，不包括开镜和载具。</li>
+<li>在「视角设置」中调整训练视野。水平范围为 80°–110°，新配置默认 103°。修改后点「保存并应用」。</li>
+<li>在「项目选择」中选「水平跟枪」，先试入门难度和 30 秒训练。保持准星覆盖目标。若启用按住跟枪，请同时按住鼠标左键。</li>
+<li>在结算页查看每 5 秒的表现。点「训练回放」查看本局，关闭回放可再看。<strong>进入历史成绩、重新训练或返回主页都会清除本局回放。</strong></li>
+</ol>
+<p>Windows 版目前没有数字签名。可在下载目录打开 PowerShell，运行 <code>Get-FileHash .\MyLab_Setup_V1.0.exe -Algorithm SHA256</code>，与 SHA256SUMS.txt 对应行核对。其他文件请替换文件名。哈希只用于核对文件内容。</p>
+<h2>训练与工坊</h2>
+<table>
+<thead>
+<tr>
+<th>训练方式</th>
+<th>可选项目举例</th>
+<th>练习重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>跟枪</td>
+<td>水平、垂直、随机、横移跳跃、遮挡跟枪</td>
+<td>持续覆盖移动目标</td>
+</tr>
+<tr>
+<td>定位</td>
+<td>6目标定位、微调定位、大角度定位、360° 定位</td>
+<td>看准后单击，减少空枪</td>
+</tr>
+<tr>
+<td>反应与切换</td>
+<td>反应速度、目标切换</td>
+<td>控制抢跑，连续命中后换目标</td>
+</tr>
+</tbody></table>
+<p>共有 15 项内置训练，提供入门、简单、普通、困难四档和自定义参数。限时训练可选 30 秒或 60 秒。无限时间不计分、不写成绩。</p>
+<table>
+<thead>
+<tr>
+<th>项目选择</th>
+<th>六目标定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="assets/projects.png" alt="内置项目"></td>
+<td><img src="assets/training.png" alt="六目标定位训练"></td>
+</tr>
+</tbody></table>
+<p>进入「创意工坊 → 新建项目」，从素材库放置一个玩家出生点和至少一个训练目标。普通几何体可用作场景物件。选中目标后按 5，设置直线、随机或抛物线运动，按 F5 试练，再用 Ctrl + S 保存。已保存地图可在「项目选择 → 自定义项目」中训练。</p>
+<table>
+<thead>
+<tr>
+<th>创意工坊示例</th>
+<th>鼠标灵敏度设置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="assets/workshop.png" alt="工坊示例场景"></td>
+<td><img src="assets/settings.png" alt="三角洲行动参数"></td>
+</tr>
+</tbody></table>
+<h2>成绩与回放</h2>
+<p>从项目卡片打开「成绩」，按时长和配置查看趋势、导出 CSV 或用历史参数重练。内置限时训练的回放只存在于本次结算，橙线表示瞄准轨迹，蓝线表示目标轨迹。工坊训练和无限时长没有回放。下图使用模拟训练数据。</p>
+<table>
+<thead>
+<tr>
+<th>分段表现</th>
+<th>第一人称回放</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="assets/results.png" alt="结算统计"></td>
+<td><img src="assets/playback.png" alt="回放界面"></td>
+</tr>
+</tbody></table>
+<h2>默认快捷键</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>训练</td>
+<td>Esc / R</td>
+<td>暂停或继续 / 重新训练</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>按住 Alt</td>
+<td>释放鼠标</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>F11 / F3</td>
+<td>切换全屏 / 显示帧率</td>
+</tr>
+<tr>
+<td>工坊</td>
+<td>WASD、Q / E、右键拖动</td>
+<td>水平移动、下降 / 上升、旋转视角</td>
+</tr>
+<tr>
+<td>工坊</td>
+<td>1 / 2 / 3 / 4 / 5</td>
+<td>选择 / 移动 / 旋转 / 缩放 / 运动设置</td>
+</tr>
+<tr>
+<td>工坊</td>
+<td>F / Home / End</td>
+<td>聚焦选中物体 / 重置视角 / 贴地</td>
+</tr>
+<tr>
+<td>工坊</td>
+<td>Ctrl + Z / Ctrl + Y</td>
+<td>撤销 / 重做</td>
+</tr>
+<tr>
+<td>工坊</td>
+<td>Ctrl + S / F5</td>
+<td>保存地图 / 测试训练</td>
+</tr>
+</tbody></table>
+<h2>本地数据与联网</h2>
+<p>安装版和免安装版共用本机用户数据。按 Win + R，输入 <code>%APPDATA%\Godot\app_userdata\MyLab</code> 后回车即可查看。退出程序后复制该目录可备份设置、成绩和地图。旧成绩文件中原有的回放不会被主动删除。</p>
+<p>训练无需登录。默认启动时向 GitHub 查询正式版本，可在「游戏设置 → 软件更新」关闭。检查更新不会上传地图和成绩，也不会自动安装。关于页的微信赞赏完全自愿。</p>
+<h2>从源码运行与构建</h2>
+<p>使用 <strong>Godot 4.8 Stable 标准版</strong>，渲染方式为 Forward+。打开 Godot 项目管理器，导入解压目录中的 <code>project.godot</code>，等待资源导入完成，按 F5 运行主场景。无需 .NET。</p>
+<p>要导出 Windows x64 独立程序，请先安装与编辑器版本匹配的导出模板。以下 PowerShell 命令从项目根目录运行，假设 Godot 控制台程序已加入 PATH 并可通过 godot 调用。</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force builds/V1.0
+godot --headless --import
+godot --headless --export-release &quot;Windows Desktop&quot; builds/V1.0/MyLab.exe
+</code></pre>
+<p>要生成中文安装包，请另外安装 Inno Setup 7 和简体中文语言文件。在 ISCC 已加入 PATH 的环境中运行以下命令。</p>
+<pre><code class="language-powershell">Set-Location builds/installer
+ISCC.exe /DRelease=1.0 MyLab.iss
+</code></pre>
+<p>安装包输出至 <code>builds/installer/dist/</code>。源码包包含图标和安装脚本，不含引擎、导出模板和安装包编译器。</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>scripts</td>
+<td>训练目标、成绩、回放采样和更新检查</td>
+</tr>
+<tr>
+<td>ui</td>
+<td>主页、项目、设置与结算</td>
+</tr>
+<tr>
+<td>workshop</td>
+<td>场景编辑器和自定义训练</td>
+</tr>
+<tr>
+<td>scenes、materials、branding</td>
+<td>场景、材质和品牌资源</td>
+</tr>
+<tr>
+<td>builds</td>
+<td>开发测试脚本、模拟样本和打包脚本</td>
+</tr>
+</tbody></table>
+<h2>授权状态</h2>
+<p>MyLab 免费使用，计划开源。项目许可证尚未确定，当前版本不授予额外的源码再分发权限。Logo、微信赞赏码及其头像的授权范围需单独确认。Godot 和第三方组件声明可在「游戏设置 → 关于 MyLab → 第三方组件声明」中查看。</p>
+<p>献给每一位热爱 FPS 的玩家。</p>
+</body></html>
